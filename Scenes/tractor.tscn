@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://db1pp4shahqqx"]
+
+[ext_resource type="Script" uid="uid://0onn44rnoi7j" path="res://Scripts/enemy_0.gd" id="1_34ddo"]
+[ext_resource type="Texture2D" uid="uid://qfaqsd2685yo" path="res://Assets/2D/placeholders/tractor.png" id="2_34ddo"]
+[ext_resource type="Texture2D" uid="uid://87thcdj0dipa" path="res://Assets/2D/Transparent(32x32).png" id="2_lr7nu"]
+[ext_resource type="Texture2D" uid="uid://btb8o4agi8vcn" path="res://Assets/2D/Target(32x32).png" id="3_34ddo"]
+[ext_resource type="AudioStream" uid="uid://dccm4gie0ewag" path="res://Assets/Music/Deltarune ost/battle_vapor.ogg" id="3_lr7nu"]
+[ext_resource type="Texture2D" uid="uid://davogu7j7gw56" path="res://Assets/2D/placeholders/shadowmid.png" id="4_34ddo"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_57qmd"]
+size = Vector2(260, 220)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_e3t3s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_34ddo")
+}],
+"loop": 1,
+"name": &"dead",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_34ddo")
+}],
+"loop": 1,
+"name": &"fighting",
+"speed": 5.0
+}]
+
+[node name="tractor" type="StaticBody2D" unique_id=547317509]
+z_index = 10
+collision_layer = 2
+script = ExtResource("1_34ddo")
+Name = "Tractor"
+MAX_HP = 200
+HP = 200
+fireRes = 90.0
+elecRes = 66.0
+iceRes = 120.0
+natuRes = 150.0
+deathRes = 100.0
+holyRes = 100.0
+spaceRes = 100.0
+physRes = 200.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1541776309]
+position = Vector2(26, -10)
+shape = SubResource("RectangleShape2D_57qmd")
+
+[node name="TargetButton" type="TextureButton" parent="CollisionShape2D" unique_id=2042763561]
+visible = false
+custom_minimum_size = Vector2(270, 270)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("2_lr7nu")
+texture_hover = ExtResource("3_34ddo")
+stretch_mode = 0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1548261621]
+scale = Vector2(4, 4)
+sprite_frames = SubResource("SpriteFrames_e3t3s")
+animation = &"fighting"
+autoplay = "fighting"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=230206299]
+stream = ExtResource("3_lr7nu")
+parameters/looping = true
+
+[connection signal="button_up" from="CollisionShape2D/TargetButton" to="." method="_on_target_button_button_up"]

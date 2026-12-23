@@ -1,0 +1,488 @@
+[gd_scene format=3 uid="uid://b1j7h1uub4c5x"]
+
+[ext_resource type="Script" uid="uid://delibfo1j525l" path="res://Scripts/control.gd" id="1_sbkf8"]
+[ext_resource type="Texture2D" uid="uid://dyptl3faolvof" path="res://Assets/2D/placeholders/TRPG_UI_FULL.png" id="2_6eyfp"]
+[ext_resource type="Texture2D" uid="uid://cqka2xynpneqd" path="res://Assets/2D/placeholders/TRPG_UI_LONG.png" id="2_7l4x2"]
+[ext_resource type="Texture2D" uid="uid://d3dtbpwd158qm" path="res://Assets/2D/placeholders/TRPG_UI90.png" id="3_7l4x2"]
+[ext_resource type="Texture2D" uid="uid://bwihbbsayixoa" path="res://Assets/2D/placeholders/TRPG_UI.png" id="4_p2s8i"]
+[ext_resource type="FontFile" uid="uid://bdnu8kx6cqqv3" path="res://Assets/fonts/BoldPixels.otf" id="5_1rwn4"]
+
+[node name="BattleUI" type="Control" unique_id=283022250]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+script = ExtResource("1_sbkf8")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1065938595]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -200.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 2
+
+[node name="BattleOptions" type="HBoxContainer" parent="VBoxContainer" unique_id=690081691]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="Grid" type="GridContainer" parent="VBoxContainer/BattleOptions" unique_id=1021594285]
+layout_mode = 2
+size_flags_horizontal = 4
+columns = 2
+
+[node name="BattleOption1" type="TextureButton" parent="VBoxContainer/BattleOptions/Grid" unique_id=156203721]
+custom_minimum_size = Vector2(300, 100)
+layout_mode = 2
+texture_normal = ExtResource("2_7l4x2")
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="VBoxContainer/BattleOptions/Grid/BattleOption1" unique_id=253554818]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("5_1rwn4")
+theme_override_font_sizes/font_size = 48
+text = "Spell"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BattleOption2" type="TextureButton" parent="VBoxContainer/BattleOptions/Grid" unique_id=545367710]
+custom_minimum_size = Vector2(300, 100)
+layout_mode = 2
+texture_normal = ExtResource("2_7l4x2")
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="VBoxContainer/BattleOptions/Grid/BattleOption2" unique_id=628797104]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("5_1rwn4")
+theme_override_font_sizes/font_size = 48
+text = "Item"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BattleOption3" type="TextureButton" parent="VBoxContainer/BattleOptions/Grid" unique_id=305680314]
+custom_minimum_size = Vector2(300, 100)
+layout_mode = 2
+texture_normal = ExtResource("2_7l4x2")
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="VBoxContainer/BattleOptions/Grid/BattleOption3" unique_id=1429405486]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("5_1rwn4")
+theme_override_font_sizes/font_size = 48
+text = "Focus"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BattleOption4" type="TextureButton" parent="VBoxContainer/BattleOptions/Grid" unique_id=716878781]
+custom_minimum_size = Vector2(300, 100)
+layout_mode = 2
+texture_normal = ExtResource("2_7l4x2")
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="VBoxContainer/BattleOptions/Grid/BattleOption4" unique_id=500639458]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("5_1rwn4")
+theme_override_font_sizes/font_size = 48
+text = "Equipment"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="EnemyHealthBars" type="TextureRect" parent="VBoxContainer/BattleOptions" unique_id=1391948518]
+custom_minimum_size = Vector2(400, 200)
+layout_mode = 2
+texture = ExtResource("2_6eyfp")
+
+[node name="Vbox" type="VBoxContainer" parent="VBoxContainer/BattleOptions/EnemyHealthBars" unique_id=2083827152]
+custom_maximum_size = Vector2(-1, 200)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="EnemyHealthBar1" type="TextureProgressBar" parent="VBoxContainer/BattleOptions/EnemyHealthBars/Vbox" unique_id=2001496851]
+custom_minimum_size = Vector2(400, 50)
+layout_mode = 2
+nine_patch_stretch = true
+texture_under = ExtResource("2_7l4x2")
+texture_progress = ExtResource("2_7l4x2")
+tint_under = Color(0.56078434, 1, 1, 1)
+tint_progress = Color(1, 0, 0, 1)
+
+[node name="EnemyHealthBar2" type="TextureProgressBar" parent="VBoxContainer/BattleOptions/EnemyHealthBars/Vbox" unique_id=834289233]
+custom_minimum_size = Vector2(400, 50)
+layout_mode = 2
+nine_patch_stretch = true
+texture_under = ExtResource("2_7l4x2")
+texture_progress = ExtResource("2_7l4x2")
+tint_under = Color(0.56078434, 1, 1, 1)
+tint_progress = Color(1, 0, 0, 1)
+
+[node name="EnemyHealthBar3" type="TextureProgressBar" parent="VBoxContainer/BattleOptions/EnemyHealthBars/Vbox" unique_id=376124836]
+custom_minimum_size = Vector2(400, 50)
+layout_mode = 2
+nine_patch_stretch = true
+texture_under = ExtResource("2_7l4x2")
+texture_progress = ExtResource("2_7l4x2")
+tint_under = Color(0.56078434, 1, 1, 1)
+tint_progress = Color(1, 0, 0, 1)
+
+[node name="GridContainer" type="GridContainer" parent="VBoxContainer" unique_id=1758850843]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 4
+columns = 1000
+
+[node name="SpellScroll1" type="TextureButton" parent="VBoxContainer/GridContainer" unique_id=2011619497]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 2
+texture_normal = ExtResource("2_6eyfp")
+texture_pressed = ExtResource("3_7l4x2")
+texture_hover = ExtResource("4_p2s8i")
+stretch_mode = 0
+
+[node name="HBoxContainer" type="VBoxContainer" parent="VBoxContainer/GridContainer/SpellScroll1" unique_id=1074922220]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SpellName" type="Label" parent="VBoxContainer/GridContainer/SpellScroll1/HBoxContainer" unique_id=130009391]
+texture_filter = 1
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_1rwn4")
+theme_override_font_sizes/font_size = 32
+text = "Spell Name"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Power" type="Label" parent="VBoxContainer/GridContainer/SpellScroll1/HBoxContainer" unique_id=1734140882]
+texture_filter = 1
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_1rwn4")
+theme_override_font_sizes/font_size = 16
+text = "Power: 80"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Cost" type="Label" parent="VBoxContainer/GridContainer/SpellScroll1/HBoxContainer" unique_id=252590036]
+texture_filter = 1
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_1rwn4")
+theme_override_font_sizes/font_size = 16
+text = "Cost: 20"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Type" type="Label" parent="VBoxContainer/GridContainer/SpellScroll1/HBoxContainer" unique_id=1041205526]
+texture_filter = 1
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_1rwn4")
+theme_override_font_sizes/font_size = 16
+text = "Type: Electric"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Effect1" type="Label" parent="VBoxContainer/GridContainer/SpellScroll1/HBoxContainer" unique_id=2022456740]
+texture_filter = 1
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_1rwn4")
+theme_override_font_sizes/font_size = 16
+text = "Effects: "
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="SpellScroll2" type="TextureButton" parent="VBoxContainer/GridContainer" unique_id=1184847707]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 2
+texture_normal = ExtResource("2_6eyfp")
+texture_pressed = ExtResource("3_7l4x2")
+texture_hover = ExtResource("4_p2s8i")
+stretch_mode = 0
+
+[node name="HBoxContainer" type="VBoxContainer" parent="VBoxContainer/GridContainer/SpellScroll2" unique_id=1534176134]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SpellName" type="Label" parent="VBoxContainer/GridContainer/SpellScroll2/HBoxContainer" unique_id=337129040]
+texture_filter = 1
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_1rwn4")
+theme_override_font_sizes/font_size = 32
+text = "/kill"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Power" type="Label" parent="VBoxContainer/GridContainer/SpellScroll2/HBoxContainer" unique_id=1169557329]
+texture_filter = 1
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_1rwn4")
+theme_override_font_sizes/font_size = 16
+text = "Power: 1000"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Cost" type="Label" parent="VBoxContainer/GridContainer/SpellScroll2/HBoxContainer" unique_id=578327333]
+texture_filter = 1
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_1rwn4")
+theme_override_font_sizes/font_size = 16
+text = "Cost: 0"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Type" type="Label" parent="VBoxContainer/GridContainer/SpellScroll2/HBoxContainer" unique_id=1124785645]
+texture_filter = 1
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_1rwn4")
+theme_override_font_sizes/font_size = 16
+text = "Type: Electric"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Effect1" type="Label" parent="VBoxContainer/GridContainer/SpellScroll2/HBoxContainer" unique_id=231412426]
+texture_filter = 1
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_1rwn4")
+theme_override_font_sizes/font_size = 16
+text = "Special effect"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="SpellScroll3" type="TextureButton" parent="VBoxContainer/GridContainer" unique_id=2119576524]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 2
+texture_normal = ExtResource("2_6eyfp")
+texture_pressed = ExtResource("3_7l4x2")
+texture_hover = ExtResource("4_p2s8i")
+stretch_mode = 0
+
+[node name="HBoxContainer" type="VBoxContainer" parent="VBoxContainer/GridContainer/SpellScroll3" unique_id=735131547]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SpellName" type="Label" parent="VBoxContainer/GridContainer/SpellScroll3/HBoxContainer" unique_id=1113344271]
+texture_filter = 1
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_1rwn4")
+theme_override_font_sizes/font_size = 32
+text = "Spell Name"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Power" type="Label" parent="VBoxContainer/GridContainer/SpellScroll3/HBoxContainer" unique_id=1576077282]
+texture_filter = 1
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_1rwn4")
+theme_override_font_sizes/font_size = 16
+text = "Power: 1000"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Cost" type="Label" parent="VBoxContainer/GridContainer/SpellScroll3/HBoxContainer" unique_id=46298320]
+texture_filter = 1
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_1rwn4")
+theme_override_font_sizes/font_size = 16
+text = "Cost: 1000"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Type" type="Label" parent="VBoxContainer/GridContainer/SpellScroll3/HBoxContainer" unique_id=403779638]
+texture_filter = 1
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_1rwn4")
+theme_override_font_sizes/font_size = 16
+text = "Type: Electric"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Effect1" type="Label" parent="VBoxContainer/GridContainer/SpellScroll3/HBoxContainer" unique_id=1310898749]
+texture_filter = 1
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_1rwn4")
+theme_override_font_sizes/font_size = 16
+text = "Special effect"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="SpellScroll4" type="TextureButton" parent="VBoxContainer/GridContainer" unique_id=2134221019]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 2
+texture_normal = ExtResource("2_6eyfp")
+texture_pressed = ExtResource("3_7l4x2")
+texture_hover = ExtResource("4_p2s8i")
+stretch_mode = 0
+
+[node name="HBoxContainer" type="VBoxContainer" parent="VBoxContainer/GridContainer/SpellScroll4" unique_id=486164961]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SpellName" type="Label" parent="VBoxContainer/GridContainer/SpellScroll4/HBoxContainer" unique_id=1452539138]
+texture_filter = 1
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_1rwn4")
+theme_override_font_sizes/font_size = 32
+text = "Spell Name"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Power" type="Label" parent="VBoxContainer/GridContainer/SpellScroll4/HBoxContainer" unique_id=587256323]
+texture_filter = 1
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_1rwn4")
+theme_override_font_sizes/font_size = 16
+text = "Power: 1000"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Cost" type="Label" parent="VBoxContainer/GridContainer/SpellScroll4/HBoxContainer" unique_id=485254631]
+texture_filter = 1
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_1rwn4")
+theme_override_font_sizes/font_size = 16
+text = "Cost: 1000"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Type" type="Label" parent="VBoxContainer/GridContainer/SpellScroll4/HBoxContainer" unique_id=894304485]
+texture_filter = 1
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_1rwn4")
+theme_override_font_sizes/font_size = 16
+text = "Type: Electric"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Effect1" type="Label" parent="VBoxContainer/GridContainer/SpellScroll4/HBoxContainer" unique_id=341477493]
+texture_filter = 1
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_1rwn4")
+theme_override_font_sizes/font_size = 16
+text = "Special effect"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="SpellScroll5" type="TextureButton" parent="VBoxContainer/GridContainer" unique_id=1507964974]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 2
+texture_normal = ExtResource("2_6eyfp")
+texture_pressed = ExtResource("3_7l4x2")
+texture_hover = ExtResource("4_p2s8i")
+stretch_mode = 0
+
+[node name="HBoxContainer" type="VBoxContainer" parent="VBoxContainer/GridContainer/SpellScroll5" unique_id=1129418230]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SpellName" type="Label" parent="VBoxContainer/GridContainer/SpellScroll5/HBoxContainer" unique_id=1219257926]
+texture_filter = 1
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_1rwn4")
+theme_override_font_sizes/font_size = 32
+text = "Spell Name"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Power" type="Label" parent="VBoxContainer/GridContainer/SpellScroll5/HBoxContainer" unique_id=2032833821]
+texture_filter = 1
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_1rwn4")
+theme_override_font_sizes/font_size = 16
+text = "Power: 1000"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Cost" type="Label" parent="VBoxContainer/GridContainer/SpellScroll5/HBoxContainer" unique_id=568230724]
+texture_filter = 1
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_1rwn4")
+theme_override_font_sizes/font_size = 16
+text = "Cost: 1000"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Type" type="Label" parent="VBoxContainer/GridContainer/SpellScroll5/HBoxContainer" unique_id=1685361784]
+texture_filter = 1
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_1rwn4")
+theme_override_font_sizes/font_size = 16
+text = "Type: Electric"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Effect1" type="Label" parent="VBoxContainer/GridContainer/SpellScroll5/HBoxContainer" unique_id=608370242]
+texture_filter = 1
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_1rwn4")
+theme_override_font_sizes/font_size = 16
+text = "Special effect"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[connection signal="button_up" from="VBoxContainer/BattleOptions/Grid/BattleOption1" to="." method="_on_battle_option_1_button_up"]
+[connection signal="button_up" from="VBoxContainer/BattleOptions/Grid/BattleOption3" to="." method="_on_battle_option_3_button_up"]
+[connection signal="button_up" from="VBoxContainer/GridContainer/SpellScroll1" to="." method="_on_spell_scroll_1_button_up"]
+[connection signal="button_up" from="VBoxContainer/GridContainer/SpellScroll2" to="." method="_on_spell_scroll_2_button_up"]
+[connection signal="button_up" from="VBoxContainer/GridContainer/SpellScroll3" to="." method="_on_spell_scroll_3_button_up"]
+[connection signal="button_up" from="VBoxContainer/GridContainer/SpellScroll4" to="." method="_on_spell_scroll_4_button_up"]
+[connection signal="button_up" from="VBoxContainer/GridContainer/SpellScroll5" to="." method="_on_spell_scroll_5_button_up"]

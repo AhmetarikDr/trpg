@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bjgihg0c6jtxg"
+path="res://.godot/imported/Town.wav-08cc0474be8ef7c9c2232ea5026c7dfe.sample"
+
+[deps]
+
+source_file="res://Assets/Music/Economic GameMusic Bundle-KTYstudio/Loop/Town.wav"
+dest_files=["res://.godot/imported/Town.wav-08cc0474be8ef7c9c2232ea5026c7dfe.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

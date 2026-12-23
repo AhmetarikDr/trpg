@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://b2ltm0h8hvlgy"
+path="res://.godot/imported/BAR.wav-1fde2fda870fc82ca4ba2a4e0b1135ca.sample"
+
+[deps]
+
+source_file="res://Assets/Music/Economic GameMusic Bundle-KTYstudio/Loop/BAR.wav"
+dest_files=["res://.godot/imported/BAR.wav-1fde2fda870fc82ca4ba2a4e0b1135ca.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

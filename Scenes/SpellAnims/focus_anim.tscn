@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://bg4bniqqq02ur"]
+
+[ext_resource type="Texture2D" uid="uid://byep5w2nespbv" path="res://Assets/2D/placeholders/GreenDot16x16.png" id="1_h3lv1"]
+[ext_resource type="Texture2D" uid="uid://cwi1c2hpno568" path="res://Assets/2D/placeholders/TRPG_UI1.png" id="1_j2m18"]
+[ext_resource type="Texture2D" uid="uid://vcwgavk1ibtd" path="res://Assets/2D/placeholders/TRPG_UI2.png" id="2_jdtkb"]
+[ext_resource type="Texture2D" uid="uid://c2f5glfwuwyve" path="res://Assets/2D/placeholders/TRPG_UI3.png" id="3_h3lv1"]
+[ext_resource type="Texture2D" uid="uid://cf23qx22k64hf" path="res://Assets/2D/placeholders/TRPG_UI4.png" id="4_ewffe"]
+[ext_resource type="Script" uid="uid://b8wf3kpw04djm" path="res://Scripts/SpellAnims/focus_anim.gd" id="5_jdtkb"]
+[ext_resource type="Texture2D" uid="uid://f5hobc4gskw4" path="res://Assets/2D/placeholders/transparent.png" id="6_ewffe"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_h3lv1")
+}],
+"loop": 0,
+"name": &"finished",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_j2m18")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_jdtkb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_h3lv1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_ewffe")
+}],
+"loop": 0,
+"name": &"focusing",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_ewffe")
+}],
+"loop": 1,
+"name": &"no_anim",
+"speed": 5.0
+}]
+
+[node name="Focus_Anim" type="AnimatedSprite2D" unique_id=110958572]
+scale = Vector2(4, 4)
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+animation = &"no_anim"
+autoplay = "no_anim"
+script = ExtResource("5_jdtkb")

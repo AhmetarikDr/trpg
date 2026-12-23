@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://c58xlbentoike"]
+
+[ext_resource type="Script" uid="uid://f6rc2wq2ar6f" path="res://Scripts/dictionary_of_all_spells.gd" id="1_c1pxt"]
+[ext_resource type="PackedScene" uid="uid://dc1vrgncwu3pr" path="res://Scenes/SpellAnims/spell_damage.tscn" id="2_jp51b"]
+[ext_resource type="PackedScene" uid="uid://bg4bniqqq02ur" path="res://Scenes/SpellAnims/focus_anim.tscn" id="3_2guws"]
+
+[node name="DictionaryOfAllSpells" type="Node2D" unique_id=402168568]
+script = ExtResource("1_c1pxt")
+
+[node name="Spell_Damage" parent="." unique_id=804350735 instance=ExtResource("2_jp51b")]
+animation = &"no_anims"
+
+[node name="Focus_Anim" parent="." unique_id=110958572 instance=ExtResource("3_2guws")]

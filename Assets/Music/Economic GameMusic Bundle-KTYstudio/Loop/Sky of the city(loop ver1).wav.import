@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bd7bwfhgft2u5"
+path="res://.godot/imported/Sky of the city(loop ver1).wav-53446caa47b16bb910ee636690e9618c.sample"
+
+[deps]
+
+source_file="res://Assets/Music/Economic GameMusic Bundle-KTYstudio/Loop/Sky of the city(loop ver1).wav"
+dest_files=["res://.godot/imported/Sky of the city(loop ver1).wav-53446caa47b16bb910ee636690e9618c.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

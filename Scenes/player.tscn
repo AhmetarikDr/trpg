@@ -1,0 +1,283 @@
+[gd_scene format=3 uid="uid://b2xtv4td3vxwp"]
+
+[ext_resource type="Script" uid="uid://cuddb77lwrcr7" path="res://Scripts/PlayerOverworld.gd" id="1_fd4e3"]
+[ext_resource type="Texture2D" uid="uid://hwfyjlv1j1m5" path="res://Assets/2D/placeholders/CharaDown(32x32).png" id="2_qqcod"]
+[ext_resource type="Texture2D" uid="uid://dbnrdjvo3sebk" path="res://Assets/2D/placeholders/CharaLeft(32x32).png" id="3_igrcy"]
+[ext_resource type="Texture2D" uid="uid://bitk85cgk8fet" path="res://Assets/2D/placeholders/Chara(32x32).png" id="4_fs7ks"]
+[ext_resource type="Texture2D" uid="uid://ds5peo3ntqkn" path="res://Assets/2D/placeholders/CharaUp(32x32).png" id="5_l6n3p"]
+[ext_resource type="Texture2D" uid="uid://f5hobc4gskw4" path="res://Assets/2D/placeholders/transparent.png" id="6_olqyp"]
+[ext_resource type="Texture2D" uid="uid://87thcdj0dipa" path="res://Assets/2D/Transparent(32x32).png" id="6_wpjfl"]
+[ext_resource type="Texture2D" uid="uid://btb8o4agi8vcn" path="res://Assets/2D/Target(32x32).png" id="7_bi64h"]
+[ext_resource type="Texture2D" uid="uid://cphqnaoxrtd81" path="res://Assets/2D/placeholders/BattleScene10.png" id="7_wpjfl"]
+[ext_resource type="Texture2D" uid="uid://ce40b0w70byj8" path="res://Assets/2D/placeholders/BattleScene20.png" id="8_bi64h"]
+[ext_resource type="Texture2D" uid="uid://c8s4bpsq7ye2o" path="res://Assets/2D/placeholders/BattleScene30.png" id="9_2ijsl"]
+[ext_resource type="Texture2D" uid="uid://cda8pvbbcf4pk" path="res://Assets/2D/placeholders/BattleScene40.png" id="10_p1odr"]
+[ext_resource type="Texture2D" uid="uid://76x8mn716svi" path="res://Assets/2D/placeholders/BattleScene50.png" id="11_0gysh"]
+[ext_resource type="Texture2D" uid="uid://17v04i7uaqwc" path="res://Assets/2D/placeholders/BattleScene60.png" id="12_vfarp"]
+[ext_resource type="Texture2D" uid="uid://cjqm8ufcx3xt7" path="res://Assets/2D/placeholders/BattleScene70.png" id="13_y6uwr"]
+[ext_resource type="Texture2D" uid="uid://co3ox1b44i8el" path="res://Assets/2D/placeholders/BattleScene80.png" id="14_83xs0"]
+[ext_resource type="Texture2D" uid="uid://dpcesnl03e1w" path="res://Assets/2D/placeholders/BattleScene90.png" id="15_ypfnu"]
+[ext_resource type="Texture2D" uid="uid://0un0vlqvdpl2" path="res://Assets/2D/placeholders/BattleScene100.png" id="16_xuaoq"]
+[ext_resource type="PackedScene" uid="uid://b1j7h1uub4c5x" path="res://Scenes/BattleUI.tscn" id="17_qqcod"]
+[ext_resource type="PackedScene" uid="uid://dw8ukhahtls5o" path="res://Scenes/escape_menu.tscn" id="18_fs7ks"]
+[ext_resource type="PackedScene" uid="uid://c58xlbentoike" path="res://Scenes/dictionary_of_all_spells.tscn" id="18_igrcy"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(40, 68)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_qqcod")
+}],
+"loop": 1,
+"name": &"IdleDown",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_igrcy")
+}],
+"loop": 1,
+"name": &"IdleLeft",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_fs7ks")
+}],
+"loop": 1,
+"name": &"IdleRight",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_l6n3p")
+}],
+"loop": 1,
+"name": &"IdleUp",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_qqcod")
+}],
+"loop": 1,
+"name": &"WalkDown",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_igrcy")
+}],
+"loop": 1,
+"name": &"WalkLeft",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_fs7ks")
+}],
+"loop": 1,
+"name": &"WalkRight",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_l6n3p")
+}],
+"loop": 1,
+"name": &"WalkUp",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d0u6y"]
+size = Vector2(40, 104)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fd4e3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_olqyp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_wpjfl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_bi64h")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_2ijsl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_p1odr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_0gysh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_vfarp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_y6uwr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_83xs0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_ypfnu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_xuaoq")
+}],
+"loop": 0,
+"name": &"appear",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("16_xuaoq")
+}],
+"loop": 1,
+"name": &"loop",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("16_xuaoq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_ypfnu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_83xs0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_y6uwr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_vfarp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_0gysh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_p1odr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_2ijsl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_bi64h")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_wpjfl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_olqyp")
+}],
+"loop": 0,
+"name": &"wanish",
+"speed": 20.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_yf5fn"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_fs7ks")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_fs7ks")
+}],
+"loop": 1,
+"name": &"Fight!",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_fs7ks")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_qqcod")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_igrcy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_l6n3p")
+}],
+"loop": 0,
+"name": &"ready...",
+"speed": 4.0
+}]
+
+[node name="Player" type="CharacterBody2D" unique_id=1984614828]
+z_index = 10
+script = ExtResource("1_fd4e3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1875906772]
+position = Vector2(0, 18)
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="OWAnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1919593291]
+scale = Vector2(4, 4)
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+animation = &"WalkUp"
+
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=180533495]
+target_position = Vector2(70, 0)
+collision_mask = 3
+
+[node name="Area2D" type="Area2D" parent="." unique_id=779923157]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=796853152]
+shape = SubResource("RectangleShape2D_d0u6y")
+
+[node name="DictionaryOfAllSpells" parent="." unique_id=1624312318 instance=ExtResource("18_igrcy")]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1364105281]
+limit_enabled = false
+
+[node name="BattleScene" type="AnimatedSprite2D" parent="Camera2D" unique_id=1221657461]
+z_index = -50
+scale = Vector2(4, 4)
+sprite_frames = SubResource("SpriteFrames_fd4e3")
+animation = &"appear"
+
+[node name="BattleUI" parent="." unique_id=283022250 instance=ExtResource("17_qqcod")]
+visible = false
+custom_minimum_size = Vector2(1152, 648)
+
+[node name="FAnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1304425242]
+visible = false
+scale = Vector2(4, 4)
+sprite_frames = SubResource("SpriteFrames_yf5fn")
+animation = &"Fight!"
+
+[node name="TargetButton" type="TextureButton" parent="FAnimatedSprite2D" unique_id=2019175274]
+visible = false
+z_index = 20
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -16.0
+offset_top = -16.0
+offset_right = -16.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("6_wpjfl")
+texture_hover = ExtResource("7_bi64h")
+stretch_mode = 0
+
+[node name="EscapeMenu" parent="." unique_id=148006704 instance=ExtResource("18_fs7ks")]
+visible = false
+z_index = 100
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="animation_finished" from="FAnimatedSprite2D" to="." method="_on_f_animated_sprite_2d_animation_finished"]
+[connection signal="button_up" from="FAnimatedSprite2D/TargetButton" to="." method="_on_target_button_button_up"]

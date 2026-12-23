@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://125inup4myeb"
+path="res://.godot/imported/curse2.wav-1c972718fbc781110e9b7360aa0b76c8.sample"
+
+[deps]
+
+source_file="res://Assets/Music/Economic GameMusic Bundle-KTYstudio/SFX/curse2.wav"
+dest_files=["res://.godot/imported/curse2.wav-1c972718fbc781110e9b7360aa0b76c8.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

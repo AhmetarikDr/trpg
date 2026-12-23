@@ -1,0 +1,108 @@
+[gd_scene format=3 uid="uid://dw8ukhahtls5o"]
+
+[ext_resource type="Texture2D" uid="uid://cqka2xynpneqd" path="res://Assets/2D/placeholders/TRPG_UI_LONG.png" id="1_iqg4d"]
+[ext_resource type="Script" uid="uid://c4lcx1u6tmjel" path="res://Scripts/escape_menu.gd" id="1_u6nqr"]
+[ext_resource type="FontFile" uid="uid://bdnu8kx6cqqv3" path="res://Assets/fonts/BoldPixels.otf" id="2_ncv07"]
+[ext_resource type="Texture2D" uid="uid://cphqnaoxrtd81" path="res://Assets/2D/placeholders/BattleScene10.png" id="4_w78gm"]
+
+[node name="EscapeMenu" type="Control" unique_id=148006704]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_u6nqr")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1108395037]
+custom_minimum_size = Vector2(1200, 700)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -600.0
+offset_top = -350.0
+offset_right = 600.0
+offset_bottom = 350.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_w78gm")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1232403587]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -24.0
+offset_bottom = 209.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="EMenuButton1" type="TextureButton" parent="VBoxContainer" unique_id=391746628]
+custom_minimum_size = Vector2(300, 75)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = ExtResource("1_iqg4d")
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="VBoxContainer/EMenuButton1" unique_id=1317056027]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_ncv07")
+theme_override_font_sizes/font_size = 48
+text = "Resume"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="EMenuButton2" type="TextureButton" parent="VBoxContainer" unique_id=922051663]
+custom_minimum_size = Vector2(300, 75)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = ExtResource("1_iqg4d")
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="VBoxContainer/EMenuButton2" unique_id=51669680]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_ncv07")
+theme_override_font_sizes/font_size = 48
+text = "Options"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="EMenuButton3" type="TextureButton" parent="VBoxContainer" unique_id=1039191660]
+custom_minimum_size = Vector2(300, 75)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = ExtResource("1_iqg4d")
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="VBoxContainer/EMenuButton3" unique_id=879845638]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_ncv07")
+theme_override_font_sizes/font_size = 48
+text = "Main Menu"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="button_up" from="VBoxContainer/EMenuButton1" to="." method="_on_e_menu_button_1_button_up"]
+[connection signal="button_up" from="VBoxContainer/EMenuButton3" to="." method="_on_e_menu_button_3_button_up"]

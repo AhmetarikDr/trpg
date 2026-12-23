@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dnnkuwx8gyf5v"
+path="res://.godot/imported/Give up loving you for you.wav-3ca277ab70a4c0abaccda076fd06e224.sample"
+
+[deps]
+
+source_file="res://Assets/Music/Economic GameMusic Bundle-KTYstudio/BGM/Give up loving you for you.wav"
+dest_files=["res://.godot/imported/Give up loving you for you.wav-3ca277ab70a4c0abaccda076fd06e224.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

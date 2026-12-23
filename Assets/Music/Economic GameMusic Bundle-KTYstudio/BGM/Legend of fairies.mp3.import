@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://o5uvilnxqjtu"
+path="res://.godot/imported/Legend of fairies.mp3-1ed6aa2fd00d592282c758bde6cac206.mp3str"
+
+[deps]
+
+source_file="res://Assets/Music/Economic GameMusic Bundle-KTYstudio/BGM/Legend of fairies.mp3"
+dest_files=["res://.godot/imported/Legend of fairies.mp3-1ed6aa2fd00d592282c758bde6cac206.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

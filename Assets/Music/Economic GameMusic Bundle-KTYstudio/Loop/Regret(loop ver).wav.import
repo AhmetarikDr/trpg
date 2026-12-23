@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dw33up6jk6wp1"
+path="res://.godot/imported/Regret(loop ver).wav-d49c2294718345a48cbbcf716c7f41a8.sample"
+
+[deps]
+
+source_file="res://Assets/Music/Economic GameMusic Bundle-KTYstudio/Loop/Regret(loop ver).wav"
+dest_files=["res://.godot/imported/Regret(loop ver).wav-d49c2294718345a48cbbcf716c7f41a8.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

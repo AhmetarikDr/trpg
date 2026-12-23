@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cdihuyxnpndxn"
+path="res://.godot/imported/Insert Coin.wav-8c2d0998d9e8a610ba86647c5a62631f.sample"
+
+[deps]
+
+source_file="res://Assets/Music/Economic GameMusic Bundle-KTYstudio/BGM/Insert Coin.wav"
+dest_files=["res://.godot/imported/Insert Coin.wav-8c2d0998d9e8a610ba86647c5a62631f.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

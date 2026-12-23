@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://ds77iwvbuclmf"
+path="res://.godot/imported/Horror(loop ver).wav-3b384bc8500d7f2ef4a1665c59eb9973.sample"
+
+[deps]
+
+source_file="res://Assets/Music/Economic GameMusic Bundle-KTYstudio/Loop/Horror(loop ver).wav"
+dest_files=["res://.godot/imported/Horror(loop ver).wav-3b384bc8500d7f2ef4a1665c59eb9973.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

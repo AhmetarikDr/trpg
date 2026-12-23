@@ -1,0 +1,207 @@
+[gd_scene format=3 uid="uid://dnbcq18bqihuu"]
+
+[ext_resource type="Texture2D" uid="uid://cqka2xynpneqd" path="res://Assets/2D/placeholders/TRPG_UI_LONG.png" id="1_28flt"]
+[ext_resource type="Script" uid="uid://wdvo62rotd7n" path="res://Scripts/main_menu.gd" id="1_ce3w2"]
+[ext_resource type="FontFile" uid="uid://bdnu8kx6cqqv3" path="res://Assets/fonts/BoldPixels.otf" id="2_48xlc"]
+[ext_resource type="Texture2D" uid="uid://0un0vlqvdpl2" path="res://Assets/2D/placeholders/BattleScene100.png" id="3_1ehe0"]
+
+[node name="MainMenu" type="Control" unique_id=2025554832]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ce3w2")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=466178289]
+position = Vector2(500, 300)
+scale = Vector2(3, 3)
+texture = ExtResource("3_1ehe0")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=600352461]
+
+[node name="AllText" type="VBoxContainer" parent="." unique_id=1486776877]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+grow_vertical = 2
+
+[node name="TextureButton" type="TextureButton" parent="AllText" unique_id=1041928568]
+custom_minimum_size = Vector2(600, 200)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture_normal = ExtResource("1_28flt")
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="AllText/TextureButton" unique_id=2028971426]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_48xlc")
+theme_override_font_sizes/font_size = 112
+text = "Game Title"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="AllText" unique_id=544754508]
+layout_mode = 2
+
+[node name="Continue" type="TextureButton" parent="AllText/VBoxContainer" unique_id=937954190]
+custom_minimum_size = Vector2(250, 50)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture_normal = ExtResource("1_28flt")
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="AllText/VBoxContainer/Continue" unique_id=766245418]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_48xlc")
+theme_override_font_sizes/font_size = 32
+text = "Continue"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="New Game" type="TextureButton" parent="AllText/VBoxContainer" unique_id=1183386704]
+custom_minimum_size = Vector2(250, 50)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture_normal = ExtResource("1_28flt")
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="AllText/VBoxContainer/New Game" unique_id=840959992]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_48xlc")
+theme_override_font_sizes/font_size = 32
+text = "New Game"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Load Game" type="TextureButton" parent="AllText/VBoxContainer" unique_id=208998137]
+custom_minimum_size = Vector2(250, 50)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture_normal = ExtResource("1_28flt")
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="AllText/VBoxContainer/Load Game" unique_id=1842321932]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_48xlc")
+theme_override_font_sizes/font_size = 32
+text = "Load Game"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Options" type="TextureButton" parent="AllText/VBoxContainer" unique_id=2129545573]
+custom_minimum_size = Vector2(250, 50)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture_normal = ExtResource("1_28flt")
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="AllText/VBoxContainer/Options" unique_id=782153527]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_48xlc")
+theme_override_font_sizes/font_size = 32
+text = "Options"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Extras" type="TextureButton" parent="AllText/VBoxContainer" unique_id=1659721062]
+custom_minimum_size = Vector2(250, 50)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture_normal = ExtResource("1_28flt")
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="AllText/VBoxContainer/Extras" unique_id=1979977863]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_48xlc")
+theme_override_font_sizes/font_size = 32
+text = "Extras"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Credits" type="TextureButton" parent="AllText/VBoxContainer" unique_id=526437428]
+custom_minimum_size = Vector2(250, 50)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture_normal = ExtResource("1_28flt")
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="AllText/VBoxContainer/Credits" unique_id=1867597209]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_48xlc")
+theme_override_font_sizes/font_size = 32
+text = "Credits"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Quit" type="TextureButton" parent="AllText/VBoxContainer" unique_id=104600371]
+custom_minimum_size = Vector2(250, 50)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture_normal = ExtResource("1_28flt")
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="AllText/VBoxContainer/Quit" unique_id=945555638]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_48xlc")
+theme_override_font_sizes/font_size = 32
+text = "Quit"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="button_up" from="AllText/VBoxContainer/Continue" to="." method="_on_continue_button_up"]
+[connection signal="button_up" from="AllText/VBoxContainer/New Game" to="." method="_on_new_game_button_up"]
+[connection signal="button_up" from="AllText/VBoxContainer/Load Game" to="." method="_on_load_game_button_up"]
+[connection signal="button_up" from="AllText/VBoxContainer/Options" to="." method="_on_options_button_up"]
+[connection signal="button_up" from="AllText/VBoxContainer/Extras" to="." method="_on_extras_button_up"]
+[connection signal="button_up" from="AllText/VBoxContainer/Credits" to="." method="_on_credits_button_up"]
+[connection signal="button_up" from="AllText/VBoxContainer/Quit" to="." method="_on_quit_button_up"]

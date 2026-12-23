@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://b4awpai5jenbl"
+path="res://.godot/imported/jingle_6_b.wav-5f98a848776c2e6c9629757e71657018.sample"
+
+[deps]
+
+source_file="res://Assets/Music/Economic GameMusic Bundle-KTYstudio/Jingle/jingle_6_b.wav"
+dest_files=["res://.godot/imported/jingle_6_b.wav-5f98a848776c2e6c9629757e71657018.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

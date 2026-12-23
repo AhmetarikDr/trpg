@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bs5hsrgwa3yiv"
+path="res://.godot/imported/charge.wav-7232c49e4f0f3d23f96a91c5c1c889bf.sample"
+
+[deps]
+
+source_file="res://Assets/Music/Economic GameMusic Bundle-KTYstudio/SFX/charge.wav"
+dest_files=["res://.godot/imported/charge.wav-7232c49e4f0f3d23f96a91c5c1c889bf.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2
