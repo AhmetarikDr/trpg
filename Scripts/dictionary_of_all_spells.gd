@@ -162,7 +162,7 @@ var DoAS = {
 		"power":0,
 		"cost":15,
 		"type":["Nature",],
-		"effect":["stun50","green100"],
+		"effect":["stun50","green"],
 	},
 	"Spark": {#25 
 		"power":5,

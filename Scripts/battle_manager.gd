@@ -261,7 +261,7 @@ func Attack(user): #you need to add active_... to enemy
 		user.MANA = user.MANA - player.doas.DoAS.get(user.chosenSpell).get("cost")
 	user.RAW_TYPE = player.doas.DoAS.get(user.chosenSpell).get("type")
 	effectCheck(user)
-	statusCheck(user)
+	#statusCheck(user)
 	if user.stunned == true:
 		user.RAW_DMG = 0
 		user.RAW_TYPE = []
@@ -278,6 +278,7 @@ func TakeDamage(attacker, target):
 			target.MANA += 20
 			if target.MAX_MANA < target.MANA:
 				target.MANA = target.MAX_MANA
+		statusCheck(target)
 	attacker.target = null
 	attacker.chosenSpell = null
 	
@@ -291,9 +292,18 @@ func effectCheck(user):
 		user.multi = 1
 	if "stun100" in player.doas.DoAS.get(user.chosenSpell).get("effect"):
 		user.target.stunned = true
+	if "green" in player.doas.DoAS.get(user.chosenSpell).get("effect"):
+		user.target.statusEffects.set("green",1)
 
 func statusCheck(user):
-	pass
+	if "green" in user.statusEffects.keys():
+		var statusValue = user.statusEffects.get("green")
+		#status procs, value decreases
+		user.HP += 5 #example use
+		statusValue -= 1
+		if statusValue == 0:
+			user.statusEffects.erase("green") #shit like that
+		
 
 func resCalc(attacker, resister):
 	var type1

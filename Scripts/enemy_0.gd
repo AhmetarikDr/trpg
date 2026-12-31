@@ -36,9 +36,7 @@ var RAW_DMG = 0.0
 var RAW_TYPE = []
 var multi = 1
 var target
-var statusEffects = {
-	"green":1
-}
+var statusEffects = {}
 var stunned = false
 var dead = false #if hp == 0
 
@@ -192,3 +190,5 @@ func effectCheck():
 func statusCheck():
 	if "green" in statusEffects.keys():
 		print(statusEffects.get("green")) #1111111
+		
+		

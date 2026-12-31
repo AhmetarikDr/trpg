@@ -79,10 +79,11 @@ var enemyPos2 = Vector2(-150, -150)
 var enemyPos3 = Vector2(150, 150)
 
 var stunned = false
+var statusEffects = {}
 
 func _ready() -> void:
 	KnownSpells = doas.LoAS
-	EquippedSpells = [doas.LoAS[29],doas.LoAS[6],doas.LoAS[0],doas.LoAS[2],doas.LoAS[3]]
+	EquippedSpells = [doas.LoAS[29],doas.LoAS[6],doas.LoAS[0],doas.LoAS[24],doas.LoAS[3]]
 #Equipment menu and stuff will be added
 
 func _physics_process(delta: float) -> void:
