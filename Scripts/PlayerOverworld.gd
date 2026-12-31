@@ -118,30 +118,6 @@ func _physics_process(delta: float) -> void:
 	elif fightEnded == true:
 		Fanimated_sprite_2d.position = Fanimated_sprite_2d.position.lerp(Vector2(0,0), 0.1)
 	
-	##FIGHTINGOOOO
-	#if fighting == true:
-		#
-		##Instead of whatever this is
-		#if MyTurn == true:
-			#fightMyTurn()
-		#if EnemyTurn == true:
-			#fightEnemyTurn()
-		#
-		#if enemy.enemyNum == 1:
-			#if enemy.children[0].HP <= 0:
-				#fight_ended()
-		#elif enemy.enemyNum == 2:
-			#if enemy.children[1].HP <= 0 and enemy.children[0].HP <= 0:
-				#fight_ended()
-		#elif enemy.enemyNum == 3:
-			#if enemy.children[2].HP <= 0 and enemy.children[1].HP <= 0 and enemy.children[0].HP <= 0:
-				#fight_ended()
-		
-		#UI movement with kyb
-		
-		#Fight animations
-		
-		#Death
 
 func _walking():
 	#Overworld Movement
@@ -277,45 +253,6 @@ func _on_f_animated_sprite_2d_animation_finished() -> void:
 		animated_sprite_2d.visible = true
 		fightEnded = false
 
-#func fightEnemyTurn():
-	#
-	#if anim_playing == false:
-		#if enemyNum >= 1 and enemy.children[0].HP > 0:
-			#enemy.RAW_TYPE = enemy.children[0].RAW_TYPE
-			#for i in enemy.children[0].multi:
-				#resCalc()
-				#HP = HP - floor( (enemy.RAW_DMG1 * 100) / RESISTANCE )
-				#print("health: ", HP)
-		#
-		#if enemyNum >= 2 and enemy.children[1].HP > 0:
-			#enemy.RAW_TYPE = enemy.children[1].RAW_TYPE
-			#for i in enemy.children[1].multi:
-				#resCalc()
-				#HP = HP - floor( (enemy.RAW_DMG2 * 100) / RESISTANCE )
-				#print("health: ", HP)
-		#
-		#if enemyNum >= 3 and enemy.children[2].HP > 0:
-			#enemy.RAW_TYPE = enemy.children[2].RAW_TYPE
-			#for i in enemy.children[2].multi:
-				#resCalc()
-				#HP = HP - floor( (enemy.RAW_DMG3 * 100) / RESISTANCE )
-				#print("health: ", HP)
-	#
-	#if HP <= 0:
-		#get_tree().quit()
-	#
-	#anim_playing = true
-	#battleUI.explanation_box.get_child(0).text = str(name, " used ", chosenSpell)
-	#
-	#_spell_explanation()
-
-#Changing the battle system
-#func turnOrder():
-	##plan is to put everyone in the battle in a list
-	##and then start everyone's functions based on their speed stat or sum
-	##It'll play every function ONCE and it will be organized hopefully
-	#print(turn_order)
-	#
 
 func animPlaying(): #cant open menus
 	pass

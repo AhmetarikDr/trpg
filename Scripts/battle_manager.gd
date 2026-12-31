@@ -254,6 +254,12 @@ func Battle(player, enemies): #rewrite everything, you suck
 	#repeat, turn++
 	turn += 1
 
+func Understood():
+	if Input.is_action_just_pressed("ui_accept"):
+			understood = true
+	if understood == false:
+			return
+
 func Attack(user): #you need to add active_... to enemy
 	user.RAW_DMG = player.doas.DoAS.get(user.chosenSpell).get("power") * (user.ATK / 100)
 	#if else based on mana limit on enemies

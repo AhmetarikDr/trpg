@@ -3,6 +3,7 @@ extends TileMapLayer
 @onready var overworld_music: AudioStreamPlayer = $OverworldMusic
 @onready var player: CharacterBody2D = $"../Player"
 
+#Map spesific actions, playing music, special events and such.
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
