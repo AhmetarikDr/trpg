@@ -19,7 +19,8 @@ var HP = 100
 var ATK = 100.0 #spell power
 var MAX_MANA = 100
 var MANA = 100
-var RESISTANCE = 100.0 #50 means 2x, 150 means 0.66x. be carefull
+
+#50 means 2x, 150 means 0.66x. be carefull
 var nullRes = 100.0 #80/125 is 1.2x more/less
 var fireRes = 100.0 #66/150 is 1.5x more/less
 var elecRes = 100.0 #50/200 means twice/half
@@ -49,6 +50,7 @@ var active_spell_effect = ""
 var active_spell_anim = ""
 var RAW_DMG = 0 #damage after player buff/stat calcs
 var RAW_TYPE = [] #we need this cause active_spell_type resets
+var RESISTANCE = 100.0
 var chosenSpell
 var spell_chosen = false
 var enemy = null #the enemy you hit in ow, main enemy
