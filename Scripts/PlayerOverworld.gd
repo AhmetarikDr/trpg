@@ -10,11 +10,10 @@ extends CharacterBody2D
 @onready var doas: Node = $DictionaryOfAllSpells
 @onready var target_button: TextureButton = $FAnimatedSprite2D/TargetButton
 
-
-const WALKING_SPEED = 350 #will add run/walk button
-const RUNNING_SPEED = 500
-
 #Player RPG stats
+var KnownSpells = []
+var EquippedSpells = []
+
 var MAX_HP = 100
 var HP = 100
 var ATK = 100.0 #spell power
@@ -34,16 +33,32 @@ var spaceRes = 100.0
 var techRes = 100.0
 var dragRes = 100.0 #95/105
 var physRes = 200.0
-var multi = 1
 
+#effects and status
+var multi = 1
+var stunned = false
+var statusEffects = {}
+#effects and status
+#player RPG stats
+
+#Temps for battle calculations
+var active_spell_power = 0
+var active_spell_cost = 0
+var active_spell_type = []
+var active_spell_effect = ""
+var active_spell_anim = ""
+var RAW_DMG = 0 #damage after player buff/stat calcs
+var RAW_TYPE = [] #we need this cause active_spell_type resets
+var chosenSpell
+var spell_chosen = false
+var enemy = null #the enemy you hit in ow, main enemy
+var enemyNum = 0 #
+var target
+
+#Overworld stats
 var SPEED = 500 #Overworld speed
 
-var KnownSpells = []
-var EquippedSpells = []
-var chosenSpell
-
-#Other impotant stuff
-#var playable = true #overworld movement is active
+#Overworld temp variables
 var fightStarted = false #fighting just started/fighting start anim
 var fightEnded = false #fight just ended
 var fighting = false #when battle ui is visible
@@ -52,34 +67,17 @@ var directionX
 var directionY
 var interacted = null #what raycast hits
 var dialCounter = 0 #which line of npc dialogue are u in
-var turn = 0
-var MyTurn = true #battle turn
-var EnemyTurn = false #battle turn
-
-var active_spell_power = 0
-var active_spell_cost = 0
-var active_spell_type = []
-var active_spell_effect = ""
-var active_spell_anim = ""
-var spell_chosen = false
-
-var RAW_DMG = 0 #damage after player buff/stat calcs
-var RAW_TYPE = [] #we need this cause active_spell_type resets
-var enemy = null #the enemy you hit in ow, main enemy
 var using_spell = false #a spell anim is active
 var over_world = true
 var anim_playing = false
 var menu_open = false
 var talking = false
-var target
-var enemyNum = 0 #
-var battlePos = Vector2(-325, -90)
-var enemyPos1 = Vector2(300, -100)
-var enemyPos2 = Vector2(-150, -150)
-var enemyPos3 = Vector2(150, 150)
 
-var stunned = false
-var statusEffects = {}
+#constants
+const battlePos = Vector2(-325, -90)
+const enemyPos1 = Vector2(300, -100)
+const enemyPos2 = Vector2(-150, -150)
+const enemyPos3 = Vector2(150, 150)
 
 func _ready() -> void:
 	KnownSpells = doas.LoAS
@@ -199,7 +197,6 @@ func _talking():
 		battleUI.battle_options.visible = true
 		battleUI.explanation_box.visible = false
 		talking = false
-		
 
 #fight Started
 func _on_area_2d_body_entered(body: Node2D) -> void:
@@ -226,8 +223,6 @@ func fight_ended():
 	battleUI.explanation_box.visible = false
 	enemy.children[0].battle_music.stop()
 	enemy.queue_free()
-	EnemyTurn = false
-	MyTurn = true
 	enemy = null
 	battleUI.battle_options.visible = true
 	battleUI.spell_UI.visible = false
@@ -252,7 +247,6 @@ func _on_f_animated_sprite_2d_animation_finished() -> void:
 		Fanimated_sprite_2d.visible = false
 		animated_sprite_2d.visible = true
 		fightEnded = false
-
 
 func animPlaying(): #cant open menus
 	pass
@@ -281,129 +275,12 @@ func menuOpen():
 			over_world = true
 		menu_open = false
 
-
-#func resCalc():
-	#var type1
-	#var type2
-	#var type3
-	#
-	#
-	#if enemy.RAW_TYPE == []:
-		#pass
-	#else:
-		#if enemy.RAW_TYPE == []:
-			#enemy.RAW_TYPE = ["Null"]
-		#if enemy.RAW_TYPE[0] == "Null":
-			#type1 = nullRes
-		#elif enemy.RAW_TYPE[0] == "Fire":
-			#type1 = fireRes
-		#elif enemy.RAW_TYPE[0] == "Lightning":
-			#type1 = elecRes
-		#elif enemy.RAW_TYPE[0] == "Ice":
-			#type1 = iceRes
-		#elif enemy.RAW_TYPE[0] == "Water":
-			#type1 = watRes
-		#elif enemy.RAW_TYPE[0] == "Nature":
-			#type1 = natuRes
-		#elif enemy.RAW_TYPE[0] == "Air":
-			#type1 = airRes
-		#elif enemy.RAW_TYPE[0] == "Death":
-			#type1 = deathRes
-		#elif enemy.RAW_TYPE[0] == "Holy":
-			#type1 = holyRes
-		#elif enemy.RAW_TYPE[0] == "Space":
-			#type1 = spaceRes
-		#elif enemy.RAW_TYPE[0] == "Techno":
-			#type1 = techRes
-		#elif enemy.RAW_TYPE[0] == "Dragon":
-			#type1 = dragRes
-		#elif enemy.RAW_TYPE[0] == "Physical":
-			#type1 = physRes
-	#
-	#if len(enemy.RAW_TYPE) >= 2:
-		#if enemy.RAW_TYPE[1] == "Null":
-			#type2 = nullRes
-		#elif enemy.RAW_TYPE[1] == "Fire":
-			#type2 = fireRes
-		#elif enemy.RAW_TYPE[1] == "Lightning":
-			#type2 = elecRes
-		#elif enemy.RAW_TYPE[1] == "Ice":
-			#type2 = iceRes
-		#elif enemy.RAW_TYPE[1] == "Water":
-			#type2 = watRes
-		#elif enemy.RAW_TYPE[1] == "Nature":
-			#type2 = natuRes
-		#elif enemy.RAW_TYPE[1] == "Air":
-			#type2 = airRes
-		#elif enemy.RAW_TYPE[1] == "Death":
-			#type2 = deathRes
-		#elif enemy.RAW_TYPE[1] == "Holy":
-			#type2 = holyRes
-		#elif enemy.RAW_TYPE[1] == "Space":
-			#type2 = spaceRes
-		#elif enemy.RAW_TYPE[1] == "Techno":
-			#type2 = techRes
-		#elif enemy.RAW_TYPE[1] == "Dragon":
-			#type2 = dragRes
-		#elif enemy.RAW_TYPE[1] == "Physical":
-			#type2 = physRes
-	#
-	#if len(enemy.RAW_TYPE) >= 3:
-		#if enemy.RAW_TYPE[2] == "Null":
-			#type3 = nullRes
-		#elif enemy.RAW_TYPE[2] == "Fire":
-			#type3 = fireRes
-		#elif enemy.RAW_TYPE[2] == "Lightning":
-			#type3 = elecRes
-		#elif enemy.RAW_TYPE[2] == "Ice":
-			#type3 = iceRes
-		#elif enemy.RAW_TYPE[2] == "Water":
-			#type3 = watRes
-		#elif enemy.RAW_TYPE[2] == "Nature":
-			#type3 = natuRes
-		#elif enemy.RAW_TYPE[2] == "Air":
-			#type3 = airRes
-		#elif enemy.RAW_TYPE[2] == "Death":
-			#type3 = deathRes
-		#elif enemy.RAW_TYPE[2] == "Holy":
-			#type3 = holyRes
-		#elif enemy.RAW_TYPE[2] == "Space":
-			#type3 = spaceRes
-		#elif enemy.RAW_TYPE[2] == "Techno":
-			#type3 = techRes
-		#elif enemy.RAW_TYPE[2] == "Dragon":
-			#type3 = dragRes
-		#elif enemy.RAW_TYPE[2] == "Physical":
-			#type3 = physRes
-	#
-	#if len(enemy.RAW_TYPE) == 1:
-		#RESISTANCE = type1
-	#elif len(enemy.RAW_TYPE) == 2:
-		#RESISTANCE = (type1 + type2) / 2
-	#elif len(enemy.RAW_TYPE) == 3:
-		#RESISTANCE = (type1 + type2 + type3) / 3
-
-
-func effectCheck():
-	if "heal" in doas.DoAS.get(chosenSpell).get("effect"):
-		RAW_DMG = -RAW_DMG
-	if "multi5" in doas.DoAS.get(chosenSpell).get("effect"):
-		multi = 5 #redo this after anims
-	else:
-		multi = 1
-	if "stun100" in doas.DoAS.get(chosenSpell).get("effect"):
-		target.stunned = true
-
-
-
 func _spell_explanation():
 	
 	if Input.is_action_just_pressed("ui_accept"):
 		battleUI.battle_options.visible = true
 		battleUI.explanation_box.visible = false
 		anim_playing = false
-		MyTurn = true
-		EnemyTurn = false
 		chosenSpell = null
 
 
